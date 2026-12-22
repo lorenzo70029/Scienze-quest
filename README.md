@@ -40,3 +40,11 @@ The Android artifacts are written under `src-tauri/gen/android/app/build/outputs
 ## PWA
 
 Host the repository root as static files over HTTPS. The web app remains installable through supported browsers and continues to use its manifest and service worker independently of the native builds.
+
+## Didattica e privacy
+
+La PWA include quiz originali per il quinquennio del Liceo scientifico – Scienze applicate, compresa Informatica. Geostoria è presentata come materia integrata nel biennio; nel triennio proseguono Storia e Filosofia. Le Indicazioni nazionali del MIM definiscono obiettivi ampi, non una sequenza annuale vincolante: la ripartizione dei temi per anno è una proposta editoriale e i quiz non sono materiale ufficiale del Ministero. Religione cattolica e attività alternativa sono facoltative.
+
+I riferimenti e la nota editoriale sono nella sezione **Info e fonti** dell’app. Includono il profilo MIM, il DPR 89/2010 e il DM 211/2010 (Allegato F).
+
+I progressi dei quiz restano nel record `sq1` già usato dall’app. L’immagine scelta come sfondo viene salvata in IndexedDB nel browser, non viene caricata online e si può rimuovere da **Aspetto**. Dopo la prima apertura online, il service worker memorizza curriculum e app per l’uso offline.
