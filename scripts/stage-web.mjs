@@ -7,7 +7,6 @@ const output = resolve(root, "dist");
 const appFiles = [
   "index.html",
   "curriculum.js",
-  "modello-app-scolastica.md",
   "manifest.json",
   "sw.js",
   "icon.svg",
