@@ -1,0 +1,16 @@
+[package]
+name = "scienze-quest"
+version = "1.0.0"
+description = "Scienze Quest native app"
+authors = ["Scienze Quest"]
+edition = "2021"
+
+[lib]
+name = "scienze_quest_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

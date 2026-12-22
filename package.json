@@ -1,0 +1,17 @@
+{
+  "name": "scienze-quest",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "stage": "node scripts/stage-web.mjs",
+    "dev": "npm run stage && tauri dev",
+    "icons": "tauri icon icon.svg",
+    "build:windows": "npm run stage && npm run icons && tauri build --bundles nsis,msi",
+    "init:android": "npm run stage && npm run icons && tauri android init",
+    "dev:android": "npm run stage && tauri android dev",
+    "build:android": "npm run stage && npm run icons && tauri android build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}
