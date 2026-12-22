@@ -32,7 +32,7 @@ jobs:
       - name: Stage PWA files
         run: |
           mkdir -p pages-dist
-          cp index.html curriculum.js manifest.json sw.js icon.svg icon-192.png icon-512.png pages-dist/
+          cp index.html curriculum.js modello-app-scolastica.md manifest.json sw.js icon.svg icon-192.png icon-512.png pages-dist/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
