@@ -1,6 +1,6 @@
 {
-  "name": "Scienze Quest",
-  "short_name": "SciQuest",
+  "name": "ScuolaSprint",
+  "short_name": "ScuolaSprint",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><title>Scienze Quest</title><style>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><title>ScuolaSprint</title><style>
 :root{color-scheme:light;--bg:#eef6f4;--card:#fff;--text:#142c32;--primary:#0f766e;--primary-dark:#115e59;--accent:#0f766e;--ok:#15803d;--ko:#b91c1c;--muted:#526a70;--border:#d9e7e4;--disabled-bg:#e8f0ef;--disabled-text:#526a70;--shadow:0 12px 30px #153d3712}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b171b;--card:#14262b;--text:#e7f2ef;--primary:#0f766e;--primary-dark:#0d5f59;--accent:#5eead4;--ok:#4ade80;--ko:#f87171;--muted:#a5bab8;--border:#294248;--disabled-bg:#25383d;--disabled-text:#a5bab8;--shadow:0 12px 30px #0004}}
 *{box-sizing:border-box}
@@ -36,6 +36,26 @@ body.has-wallpaper{--wallpaper-overlay:rgba(255,255,255,.82)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body.has-wallpaper{--wallpaper-overlay:rgba(7,18,23,.64)}}
 .appearance-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .appearance-actions button{margin:0}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:18px 0}
+.level-card{min-width:0;padding:16px;border:1px solid var(--border);border-top:5px solid var(--tier);border-radius:17px;background:linear-gradient(145deg,var(--tier-wash),var(--card) 62%);box-shadow:var(--shadow)}
+.level-card h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1.04rem}
+.tier-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--tier-wash);color:var(--tier-ink);font-size:.77rem;font-weight:800;letter-spacing:.025em}
+.tier-bronze{--tier:#8b552f;--tier-wash:#f5e7da;--tier-ink:#653612}
+.tier-silver{--tier:#738092;--tier-wash:#e9edf2;--tier-ink:#39475a}
+.tier-gold{--tier:#b07a08;--tier-wash:#fff0c2;--tier-ink:#624300}
+.tier-platinum{--tier:#7157a5;--tier-wash:#eee8fa;--tier-ink:#49346f}
+:root[data-theme="dark"] .tier-bronze{--tier:#d39a6f;--tier-wash:#39281d;--tier-ink:#f2d5be}
+:root[data-theme="dark"] .tier-silver{--tier:#aeb9ca;--tier-wash:#29323d;--tier-ink:#e0e7f1}
+:root[data-theme="dark"] .tier-gold{--tier:#e7bd53;--tier-wash:#3a3018;--tier-ink:#f5df9e}
+:root[data-theme="dark"] .tier-platinum{--tier:#b8a1e8;--tier-wash:#302742;--tier-ink:#e4d8ff}
+.level-card button{width:100%;margin:7px 0 0}
+.level-card[aria-disabled="true"]{opacity:.76}
+.level-card[aria-disabled="true"] button{border-color:var(--border);background:var(--disabled-bg);color:var(--disabled-text);cursor:not-allowed;box-shadow:none}
+.topic-sessions{margin:20px 0}
+.topic-sessions summary{padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-weight:700;cursor:pointer}
+.topic-sessions[open] summary{margin-bottom:12px}
+.level-progress{min-height:1.5em}
+.level-result{padding:5px 10px;border-radius:9px;background:var(--tier-wash);color:var(--tier-ink);font-weight:750}
 .file-picker{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
 .file-picker:focus-visible+.file-label{outline:3px solid #facc15;outline-offset:3px}
 .file-label{display:inline-flex;align-items:center;min-height:44px;margin:3px;padding:10px 15px;border:1px solid transparent;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-weight:650;cursor:pointer}
@@ -45,7 +65,7 @@ body.has-wallpaper{--wallpaper-overlay:rgba(255,255,255,.82)}
 .source-list a{color:var(--primary);overflow-wrap:anywhere}
 .optional-note{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--disabled-bg)}
 </style></head><body>
-<header><h1>🔬 Scienze Quest</h1><div><button class="h" onclick="tut()">? Guida</button><button class="h" onclick="reset()">⟲ Reset</button></div></header>
+<header><h1>🔬 ScuolaSprint</h1><div><button class="h" onclick="tut()">? Guida</button><button class="h" onclick="reset()">⟲ Reset</button></div></header>
 <main id="app"></main>
 <script src="curriculum.js"></script><script>
 const DB={"S": {"Matematica": {"1": [{"t": "Numeri e insiemi", "q": [["Quanto vale 2/3 + 1/6?", "5/6", "3/9", "1/2", "2/9", "Denominatore comune 6: 4/6+1/6=5/6"], ["Il MCD tra 12 e 18 è:", "6", "3", "36", "2", "12=2²·3, 18=2·3²; MCD=2·3=6"], ["Quanto vale (-3)²?", "9", "-9", "6", "-6", "Il quadrato di un numero negativo è positivo"], ["A={1,2,3}, B={2,3,4}: A∩B è:", "{2,3}", "{1,4}", "{1,2,3,4}", "{2}", "L'intersezione contiene gli elementi comuni"], ["Il 20% di 150 è:", "30", "20", "15", "35", "150·0,2=30"]]}, {"t": "Equazioni di primo grado", "q": [["Risolvi 3x − 6 = 0", "x = 2", "x = −2", "x = 3", "x = 6", "3x=6 → x=2"], ["Risolvi 2x + 5 = 11", "x = 3", "x = 8", "x = 2", "x = 6", "2x=6 → x=3"], ["Risolvi x/4 = 3", "x = 12", "x = 7", "x = 3/4", "x = 1", "x=3·4"], ["Il prodotto notevole (a+b)² è:", "a²+2ab+b²", "a²+b²", "a²−b²", "a²+ab+b²", "Quadrato di binomio"], ["Scomponi x² − 9", "(x−3)(x+3)", "(x−3)²", "(x+3)²", "(x−9)(x+1)", "Differenza di quadrati"]]}], "2": [{"t": "Equazioni di secondo grado", "q": [["Soluzioni di x² − 5x + 6 = 0", "2 e 3", "−2 e −3", "1 e 6", "−1 e 6", "Somma 5, prodotto 6"], ["Il discriminante di ax²+bx+c è:", "b²−4ac", "b²+4ac", "4ac−b", "b²−2ac", "Formula di Δ"], ["Se Δ<0 l'equazione ha:", "nessuna soluzione reale", "due soluzioni reali", "una soluzione doppia", "infinite soluzioni", "Radice di numero negativo non reale"], ["Soluzioni di x² = 16", "±4", "4", "−4", "8", "Due radici opposte"], ["Soluzioni di x² − 4x + 4 = 0", "x = 2 doppia", "x = 4", "x = ±2", "nessuna", "(x−2)²=0"]]}, {"t": "Geometria euclidea", "q": [["Ipotenusa con cateti 3 e 4:", "5", "7", "6", "√7", "Pitagora: 9+16=25"], ["Somma degli angoli interni di un triangolo:", "180°", "90°", "360°", "270°", "Proprietà fondamentale"], ["Area del cerchio di raggio r:", "πr²", "2πr", "πr", "2πr²", "Formula dell'area"], ["Somma angoli interni di un quadrilatero:", "360°", "180°", "270°", "540°", "2 triangoli"], ["Triangoli simili hanno:", "angoli uguali e lati proporzionali", "lati uguali", "aree uguali", "perimetri uguali", "Definizione di similitudine"]]}], "3": [{"t": "Geometria analitica", "q": [["Pendenza della retta y = 3x − 2:", "3", "−2", "2", "1/3", "Coefficiente angolare m"], ["Distanza tra (0,0) e (3,4):", "5", "7", "25", "√7", "√(9+16)"], ["Punto medio tra (2,4) e (6,8):", "(4,6)", "(8,12)", "(3,5)", "(2,2)", "Media delle coordinate"], ["Rette parallele hanno:", "stesso coefficiente angolare", "m opposti", "m reciproci", "stessa intercetta", "Parallele: m1=m2"], ["Vertice di y = x² − 4x + 3 ha ascissa:", "2", "−2", "4", "1", "−b/2a=2"]]}, {"t": "Esponenziali e radicali", "q": [["2³·2⁴ =", "2⁷", "2¹²", "4⁷", "2⁻¹", "Si sommano gli esponenti"], ["√50 =", "5√2", "2√5", "25", "10√5", "50=25·2"], ["a⁰ (a≠0) =", "1", "0", "a", "non definito", "Per definizione"], ["(2³)² =", "64", "32", "2⁵", "16", "2⁶=64"], ["Semplifica 8^(1/3):", "2", "8/3", "3", "4", "Radice cubica di 8"]]}], "4": [{"t": "Logaritmi", "q": [["log₂ 8 =", "3", "4", "2", "8", "2³=8"], ["log 1 =", "0", "1", "10", "non definito", "a⁰=1"], ["log(ab) =", "log a + log b", "log a · log b", "log a − log b", "a·log b", "Prodotto→somma"], ["Risolvi 2ˣ = 32", "x = 5", "x = 16", "x = 4", "x = 6", "2⁵=32"], ["Dominio di log x:", "x > 0", "x ≥ 0", "tutti i reali", "x ≠ 0", "Argomento positivo"]]}, {"t": "Trigonometria", "q": [["sin 30° =", "1/2", "√3/2", "1", "√2/2", "Angolo notevole"], ["cos 60° =", "1/2", "√3/2", "0", "1", "Angolo notevole"], ["sin²x + cos²x =", "1", "0", "2", "sin 2x", "Relazione fondamentale"], ["tan x =", "sin x / cos x", "cos x / sin x", "1/sin x", "sin x·cos x", "Definizione"], ["180° in radianti:", "π", "π/2", "2π", "π/4", "Conversione"]]}], "5": [{"t": "Limiti e derivate", "q": [["Derivata di x³:", "3x²", "x²", "3x", "x⁴/4", "Regola della potenza"], ["Derivata di sin x:", "cos x", "−cos x", "−sin x", "tan x", "Derivata fondamentale"], ["lim x→0 sin x / x =", "1", "0", "∞", "non esiste", "Limite notevole"], ["Derivata di una costante:", "0", "1", "la costante", "x", "Costante non varia"], ["Derivata di eˣ:", "eˣ", "x·eˣ⁻¹", "1", "ln x", "Proprietà unica di eˣ"]]}, {"t": "Integrali", "q": [["∫ 2x dx =", "x² + c", "2x² + c", "x + c", "2 + c", "Primitiva di 2x"], ["∫ cos x dx =", "sin x + c", "−sin x + c", "cos x + c", "tan x + c", "Derivata di sin è cos"], ["∫₀¹ x dx =", "1/2", "1", "0", "2", "[x²/2] da 0 a 1"], ["∫ eˣ dx =", "eˣ + c", "eˣ⁺¹ + c", "x·eˣ + c", "ln x + c", "eˣ è la sua primitiva"], ["Il teorema fondamentale del calcolo lega:", "derivata e integrale", "limiti e serie", "vettori e matrici", "logaritmi e potenze", "Operazioni inverse"]]}]}, "Fisica": {"1": [{"t": "Misure e grandezze", "q": [["Unità SI della massa:", "kilogrammo", "grammo", "newton", "libbra", "Unità base SI"], ["1 km in metri:", "1000", "100", "10", "10000", "Prefisso kilo"], ["Unità SI della lunghezza:", "metro", "centimetro", "miglio", "litro", "Unità base SI"], ["Densità =", "massa / volume", "volume / massa", "massa·volume", "forza / area", "d=m/V"], ["Cifre significative di 0,0450:", "3", "4", "2", "5", "Contano 4,5,0"]]}, {"t": "Vettori e forze", "q": [["Unità SI della forza:", "newton", "joule", "watt", "pascal", "N = kg·m/s²"], ["Forza peso =", "m·g", "m/g", "m·v", "g/m", "P=mg"], ["Due forze di 3 N e 4 N perpendicolari danno:", "5 N", "7 N", "1 N", "12 N", "Pitagora"], ["Equilibrio: la risultante delle forze è:", "zero", "massima", "uguale al peso", "infinita", "Condizione di equilibrio"], ["Pressione =", "forza / superficie", "forza·superficie", "superficie / forza", "massa / volume", "p=F/S"]]}], "2": [{"t": "Cinematica", "q": [["Velocità media =", "spazio / tempo", "tempo / spazio", "spazio·tempo", "accelerazione·tempo", "v=s/t"], ["Nel moto uniformemente accelerato s =", "½at² (da fermo)", "vt²", "at", "½vt²", "Legge oraria"], ["Un'auto a 20 m/s per 5 s percorre:", "100 m", "4 m", "25 m", "15 m", "20·5"], ["Accelerazione di gravità circa:", "9,8 m/s²", "98 m/s²", "0,98 m/s²", "6,7 m/s²", "Valore terrestre"], ["L'accelerazione è:", "variazione di velocità / tempo", "spazio / tempo", "forza / massa solo", "velocità·tempo", "a=Δv/Δt"]]}, {"t": "Dinamica", "q": [["Secondo principio:", "F = m·a", "F = m/a", "F = a/m", "F = m·v", "Newton"], ["Primo principio: senza forze un corpo", "mantiene il suo stato di moto", "si ferma", "accelera", "cade", "Inerzia"], ["Azione e reazione:", "forze uguali e opposte su corpi diversi", "forze sullo stesso corpo", "forze uguali sullo stesso verso", "non esistono", "Terzo principio"], ["Forza su 2 kg con a=3 m/s²:", "6 N", "1,5 N", "5 N", "9 N", "F=ma"], ["Il peso su Luna rispetto alla Terra è:", "minore", "maggiore", "uguale", "nullo", "g lunare minore"]]}], "3": [{"t": "Energia e lavoro", "q": [["Energia cinetica:", "½mv²", "mv²", "mgh", "mv", "Definizione"], ["Energia potenziale gravitazionale:", "mgh", "½mv²", "mg/h", "mh/g", "U=mgh"], ["Lavoro =", "F·s·cosθ", "F/s", "F+s", "m·a", "Definizione"], ["Unità SI di energia:", "joule", "watt", "newton", "pascal", "J"], ["Potenza =", "lavoro / tempo", "lavoro·tempo", "forza / tempo", "energia·massa", "P=L/t"]]}, {"t": "Termologia", "q": [["Unità SI di temperatura:", "kelvin", "celsius", "fahrenheit", "joule", "K"], ["0 °C in kelvin:", "273,15", "0", "−273,15", "100", "T=t+273,15"], ["Il calore passa spontaneamente:", "dal corpo caldo al freddo", "dal freddo al caldo", "in entrambi", "mai", "Secondo principio"], ["Q = m·c·ΔT: c è:", "calore specifico", "capacità elettrica", "velocità", "costante dei gas", "Definizione"], ["Il primo principio della termodinamica esprime:", "conservazione dell'energia", "aumento dell'entropia", "legge dei gas", "legge di Ohm", "ΔU=Q−L"]]}], "4": [{"t": "Onde e ottica", "q": [["Velocità di un'onda =", "λ·f", "λ/f", "f/λ", "λ+f", "v=λf"], ["Il suono nel vuoto:", "non si propaga", "si propaga più veloce", "uguale all'aria", "solo in basso", "Onda meccanica"], ["Velocità della luce nel vuoto circa:", "3·10⁸ m/s", "3·10⁶ m/s", "340 m/s", "3·10¹⁰ m/s", "c"], ["Legge della riflessione:", "angolo incidenza = angolo riflessione", "incidenza = 2·riflessione", "sempre 90°", "sempre 0°", "Legge"], ["La rifrazione dipende da:", "indice di rifrazione", "solo colore", "solo massa", "temperatura sola", "Legge di Snell"]]}, {"t": "Elettrostatica", "q": [["Legge di Coulomb:", "F = k·q₁q₂/r²", "F = k·q₁q₂·r", "F = k·r²", "F = q/r", "Dipende da 1/r²"], ["Cariche dello stesso segno si:", "respingono", "attraggono", "annullano", "ignorano", "Interazione elettrica"], ["Unità SI della carica:", "coulomb", "volt", "ampere", "ohm", "C"], ["Legge di Ohm:", "V = R·I", "V = R/I", "V = I/R", "V = R+I", "Definizione"], ["Potenza elettrica:", "P = V·I", "P = V/I", "P = R/I", "P = I/V", "Definizione"]]}], "5": [{"t": "Magnetismo e induzione", "q": [["Unità SI del campo magnetico:", "tesla", "weber", "henry", "farad", "T"], ["Legge di Faraday-Neumann:", "la variazione di flusso genera f.e.m.", "il campo è costante", "la carica si conserva", "F=ma", "Induzione"], ["Forza di Lorentz su carica in moto:", "perpendicolare a v e B", "parallela a v", "nulla sempre", "parallela a B", "F=qv×B"], ["Un trasformatore funziona con:", "corrente alternata", "solo continua", "nessuna corrente", "solo batterie", "Flusso variabile"], ["Le onde elettromagnetiche sono:", "campi E e B oscillanti", "onde meccaniche", "onde sonore", "particelle", "Maxwell"]]}, {"t": "Relatività e quantistica", "q": [["Energia del fotone:", "E = h·f", "E = m·c", "E = f/h", "E = h/f", "Planck"], ["Equivalenza massa-energia:", "E = mc²", "E = mc", "E = m/c²", "E = ½mc", "Einstein"], ["Effetto fotoelettrico spiegato da:", "Einstein", "Newton", "Galileo", "Ohm", "Quantizzazione della luce"], ["Principio di indeterminazione di:", "Heisenberg", "Pauli", "Bohr", "Dalton", "Posizione e quantità di moto"], ["Nessun oggetto con massa supera:", "la velocità della luce", "la velocità del suono", "10 m/s", "c/2 solo", "Relatività"]]}]}, "Chimica": {"1": [{"t": "Materia e misure", "q": [["Un miscuglio omogeneo è:", "una soluzione", "un composto", "un elemento", "un precipitato", "Una sola fase"], ["La distillazione separa in base a:", "temperatura di ebollizione", "colore", "massa atomica", "carica", "Differenze di volatilità"], ["Passaggio solido→gas:", "sublimazione", "fusione", "condensazione", "brinamento", "Definizione"], ["L'acqua è:", "un composto", "un elemento", "un miscuglio eterogeneo", "un atomo", "H₂O"], ["Simbolo del sodio:", "Na", "So", "S", "N", "Natrium"]]}, {"t": "Atomo e tavola periodica", "q": [["Carica del protone:", "positiva", "negativa", "neutra", "variabile", "Particella subatomica"], ["Numero atomico Z è il numero di:", "protoni", "neutroni", "elettroni di valenza", "nucleoni", "Identifica l'elemento"], ["Gli isotopi differiscono per:", "neutroni", "protoni", "elettroni", "carica", "Stesso Z, diverso A"], ["Elementi dello stesso gruppo hanno:", "stessi elettroni di valenza", "stessa massa", "stesso Z", "stesso periodo", "Proprietà simili"], ["I gas nobili sono:", "poco reattivi", "molto reattivi", "metalli alcalini", "alogeni", "Ottetto completo"]]}], "2": [{"t": "Mole e stechiometria", "q": [["Numero di Avogadro:", "6,022·10²³", "6,022·10²⁰", "3·10⁸", "1,6·10⁻¹⁹", "NA"], ["Massa molare dell'acqua circa:", "18 g/mol", "16 g/mol", "2 g/mol", "10 g/mol", "2·1+16"], ["Moli in 44 g di CO₂ (M=44):", "1", "2", "0,5", "44", "n=m/M"], ["Legge di Lavoisier:", "la massa si conserva", "la massa aumenta", "la massa sparisce", "il volume si conserva", "Conservazione massa"], ["Bilanciare 2H₂ + O₂ → ?", "2H₂O", "H₂O", "2H₂O₂", "H₄O", "Atomi in pari numero"]]}, {"t": "Leggi dei gas", "q": [["Legge dei gas ideali:", "PV = nRT", "P = nRTV", "PV = nR/T", "P/V = nRT", "Equazione di stato"], ["Boyle (T costante):", "P·V costante", "P/V costante", "P+V costante", "V/T costante", "Pressione e volume inversi"], ["1 mol di gas a STP occupa circa:", "22,4 L", "1 L", "24 mL", "100 L", "Volume molare"], ["Se T aumenta a P costante, V:", "aumenta", "diminuisce", "resta uguale", "si annulla", "Charles"], ["Avogadro: stesso volume e condizioni →", "stesso numero di molecole", "stessa massa", "stessa densità", "stesso gas", "Ipotesi di Avogadro"]]}], "3": [{"t": "Legami chimici", "q": [["NaCl ha legame:", "ionico", "covalente puro", "metallico", "a idrogeno", "Metallo+non metallo"], ["Il legame covalente è:", "condivisione di elettroni", "cessione di elettroni", "attrazione fra nuclei", "nube di elettroni mobili", "Definizione"], ["H₂O ha geometria:", "angolare", "lineare", "tetraedrica", "planare", "Due coppie solitarie"], ["Il legame a idrogeno spiega:", "alto punto di ebollizione dell'acqua", "colore dell'acqua", "densità dei metalli", "radioattività", "Interazione intermolecolare"], ["I metalli conducono perché:", "elettroni delocalizzati", "ioni liberi", "molecole polari", "legami a H", "Legame metallico"]]}, {"t": "Soluzioni e nomenclatura", "q": [["Molarità =", "moli soluto / litri soluzione", "grammi / litri", "moli / kg solvente", "litri / moli", "M=n/V"], ["Formula dell'acido solforico:", "H₂SO₄", "HSO₄", "H₂SO₃", "H₃SO₄", "Acido ossigenato"], ["NaOH è:", "un idrossido", "un ossido acido", "un sale", "un acido", "Base forte"], ["CO₂ è:", "anidride carbonica", "ossido basico", "idruro", "sale", "Ossido di non metallo"], ["Solvente più comune delle soluzioni:", "acqua", "etanolo", "benzene", "mercurio", "Solvente universale"]]}], "4": [{"t": "Equilibrio e cinetica", "q": [["Un catalizzatore:", "abbassa l'energia di attivazione", "sposta l'equilibrio", "si consuma", "aumenta ΔH", "Velocizza la reazione"], ["Le Chatelier: aumentando i reagenti l'equilibrio si sposta:", "verso i prodotti", "verso i reagenti", "non cambia", "si annulla", "Contrasta la variazione"], ["Aumentando T la velocità di reazione:", "aumenta", "diminuisce", "resta uguale", "si annulla", "Più urti efficaci"], ["Kc dipende da:", "temperatura", "catalizzatore", "concentrazioni iniziali", "pressione sola", "Costante a T fissata"], ["Reazione esotermica:", "libera calore", "assorbe calore", "ΔH>0", "nessun scambio", "ΔH<0"]]}, {"t": "Acidi e basi", "q": [["pH di una soluzione neutra a 25 °C:", "7", "0", "14", "1", "[H⁺]=10⁻⁷"], ["pH =", "−log[H⁺]", "log[H⁺]", "[H⁺]", "1/[H⁺]", "Definizione"], ["HCl è:", "acido forte", "base forte", "sale", "neutro", "Dissocia completamente"], ["Soluzione con pH 3 è:", "acida", "basica", "neutra", "tampone", "pH<7"], ["Neutralizzazione acido+base dà:", "sale + acqua", "solo acqua", "solo sale", "gas", "Reazione tipica"]]}], "5": [{"t": "Elettrochimica", "q": [["Nell'anodo avviene:", "ossidazione", "riduzione", "neutralizzazione", "sublimazione", "An-ox"], ["Nel catodo avviene:", "riduzione", "ossidazione", "fusione", "distillazione", "Red-cat"], ["Nella pila gli elettroni vanno:", "dall'anodo al catodo", "dal catodo all'anodo", "restano fermi", "nel ponte salino", "Flusso esterno"], ["Il ponte salino serve a:", "mantenere la neutralità", "produrre elettroni", "riscaldare", "catalizzare", "Bilancia le cariche"], ["L'elettrolisi è una reazione:", "non spontanea indotta da corrente", "spontanea", "nucleare", "di combustione", "Energia elettrica"]]}, {"t": "Chimica organica", "q": [["Formula del metano:", "CH₄", "C₂H₆", "CH₃OH", "C₆H₆", "Alcano più semplice"], ["Gli alcheni hanno:", "un doppio legame C=C", "solo legami singoli", "un triplo legame", "anello aromatico", "Insaturi"], ["Il gruppo −OH caratterizza:", "alcoli", "aldeidi", "esteri", "ammine", "Gruppo funzionale"], ["Il benzene è:", "C₆H₆", "C₆H₁₂", "C₆H₁₄", "C₂H₆", "Aromatico"], ["Il gruppo −COOH caratterizza:", "acidi carbossilici", "alcoli", "chetoni", "eteri", "Gruppo funzionale"]]}]}}, "U": [["Quale numero completa: 2, 4, 8, 16, ?", "32", "24", "30", "20", "Raddoppia ogni volta"], ["Se tutti i gatti sono felini e Tom è un gatto, Tom è:", "un felino", "un cane", "non si sa", "un uccello", "Sillogismo"], ["Derivata di ln x:", "1/x", "x", "ln x/x", "eˣ", "Regola"], ["Un'auto percorre 120 km in 1,5 h. Velocità media:", "80 km/h", "90 km/h", "180 km/h", "60 km/h", "120/1,5"], ["Energia cinetica se la velocità raddoppia:", "quadruplica", "raddoppia", "dimezza", "resta uguale", "Dipende da v²"], ["Moli in 36 g di acqua (M=18):", "2", "1", "18", "0,5", "n=m/M"], ["pH di HCl 0,01 M:", "2", "1", "12", "0,01", "−log10⁻²"], ["Soluzioni di x²−x−6=0:", "3 e −2", "−3 e 2", "6 e −1", "1 e −6", "Fattorizza"], ["∫₀^π sin x dx =", "2", "0", "1", "π", "[−cos x]"], ["Un prezzo sale del 10% e poi scende del 10%. Il prezzo finale è:", "1% inferiore", "uguale", "1% superiore", "10% inferiore", "1,1·0,9=0,99"], ["Resistenza di 2 resistori da 4 Ω in parallelo:", "2 Ω", "8 Ω", "4 Ω", "1 Ω", "R=R/2"], ["Il numero di ossidazione dell'ossigeno nei composti comuni:", "−2", "+2", "0", "−1", "Regola"]]};const MAT=["Matematica","Fisica","Chimica"],ICON={Matematica:"📐",Fisica:"⚡",Chimica:"⚗️"};
@@ -82,6 +102,8 @@ P.pass=P.pass&&typeof P.pass==="object"?P.pass:{};
 P.best=P.best&&typeof P.best==="object"?P.best:{};
 P.errors=Array.isArray(P.errors)?P.errors.filter(e=>e&&typeof e.id==="string"&&Array.isArray(e.q)):[];
 P.daily=P.daily&&typeof P.daily==="object"?P.daily:{};
+P.levelPass=P.levelPass&&typeof P.levelPass==="object"?P.levelPass:{};
+P.levelBest=P.levelBest&&typeof P.levelBest==="object"?P.levelBest:{};
 P.theme=["system","light","dark"].includes(P.theme)?P.theme:"system";
 let wallpaperObjectUrl=null;
 let wallpaperAvailable=false;
@@ -90,6 +112,12 @@ const IMAGE_DB_NAME="scienze-quest-local";
 const IMAGE_STORE_NAME="settings";
 const IMAGE_RECORD_KEY="wallpaper";
 const IMAGE_MAX_BYTES=8*1024*1024;
+const LEVELS=[
+ {id:"bronze",name:"Base",medal:"Bronzo",icon:"🥉",tierClass:"tier-bronze",description:"Riprendi le idee fondamentali con 4 domande guidate."},
+ {id:"silver",name:"Intermedio",medal:"Argento",icon:"🥈",tierClass:"tier-silver",description:"Consolida gli argomenti con 4 domande di applicazione."},
+ {id:"gold",name:"Avanzato",medal:"Oro",icon:"🥇",tierClass:"tier-gold",description:"Verifica tutto l’anno con 10 domande; superandolo sblocchi l’anno successivo."},
+ {id:"platinum",name:"Extra facoltativo",medal:"Platino",icon:"💠",tierClass:"tier-platinum",description:"Sfida trasversale facoltativa sulla materia, con domande di anni diversi."}
+];
 function getSubjectInfo(key){return SUBJECTS.find(s=>s.key===key)}
 function getYearTopics(key,yearNumber){
  const legacy=DB.S[key]&&DB.S[key][yearNumber]?DB.S[key][yearNumber]:[];
@@ -106,7 +134,7 @@ function getYearGoal(key,yearNumber){
 function subjectRecords(key,yearNumber,topicIndex){
  return getYearTopics(key,yearNumber).flatMap((topic,index)=>topic.q.map((q,questionIndex)=>({
   id:`${key}|${yearNumber}|${index}|${questionIndex}`,
-  m:key,y:yearNumber,topic:topic.t,q
+  m:key,y:yearNumber,topic:topic.t,topicIndex:index,questionIndex,q
  })).filter(()=>topicIndex==null||index===topicIndex))
 }
 function allRequiredRecords(){
@@ -127,6 +155,21 @@ function renderHomeCard(subject){
   html+=`<button ${isUnlocked?'':'disabled'} onclick="year('${subject.key}',${yearNumber})">${isUnlocked?(passed?'✅':'▶'):'🔒'} Anno ${yearNumber}</button>`
  });
  return html+'</div></div>'
+}
+function levelStateKey(key,yearNumber,level){return `${key}${yearNumber}_${level}`}
+function levelUnlocked(key,yearNumber,level){
+ const passed=!!P.pass[key+yearNumber];
+ if(level==="bronze"||level==="platinum"||passed)return true;
+ const previous=level==="silver"?"bronze":"silver";
+ return !!P.levelPass[levelStateKey(key,yearNumber,previous)]
+}
+function levelCard(subject,yearNumber,level){
+ const unlocked=levelUnlocked(subject.key,yearNumber,level.id);
+ const key=levelStateKey(subject.key,yearNumber,level.id);
+ const best=P.levelBest[key];
+ const passed=!!P.levelPass[key]||(level.id!=="platinum"&&level.id==="gold"&&P.pass[subject.key+yearNumber]);
+ const status=passed?"✅ Completato":unlocked?"Disponibile":"Completa il livello precedente";
+ return `<article class="level-card ${level.tierClass}" ${unlocked?'':'aria-disabled="true"'}><span class="tier-chip">${level.icon} ${level.medal}</span><h3>${level.name}</h3><p>${level.description}</p><p class="m level-progress">${status}${best!=null?` · migliore ${best}%`:""}</p><button ${unlocked?'':'disabled'} onclick="runLevel('${subject.key}',${yearNumber},'${level.id}')">${unlocked?`Inizia ${level.name}`:"🔒 Livello bloccato"}</button></article>`
 }
 function todayKey(){
  const now=new Date();
@@ -165,11 +208,16 @@ function year(key,yearNumber){
  const topics=getYearTopics(key,yearNumber);
  let html=`<button class="s" onclick="home()">‹ Indietro</button><h2>${subject.icon} ${subject.name} – Anno ${yearNumber}</h2>`;
  html+=`<p class="m">${getYearGoal(key,yearNumber)}</p>`;
+ html+='<p class="m">Scegli il livello: i quiz diventano progressivamente più completi. Platino è una sfida extra e non serve per passare l’anno.</p>';
+ html+='<div class="level-grid" aria-label="Livelli di difficoltà">';
+ html+=LEVELS.map(level=>levelCard(subject,yearNumber,level)).join("");
+ html+='</div>';
+ html+='<details class="topic-sessions"><summary>Ripasso per argomento · sessioni da 5 domande</summary>';
  topics.forEach((topic,index)=>{
   const best=P.best[key+yearNumber+"_"+index];
   html+=`<div class="card"><b>${topic.t}</b> <span class="m">${best!=null?"· migliore "+best+"%":""}</span><br><button onclick="run('${key}',${yearNumber},${index})">Sessione · 5 domande</button></div>`
  });
- html+=`<div class="card"><b>🏁 Verifica dell’anno</b><p class="m">10 domande miste, serve il 60% per passare${P.pass[key+yearNumber]?" — già superato ✅":""}.</p><button onclick="run('${key}',${yearNumber},-1)">Inizia verifica</button></div>`;
+ html+='</details>';
  $(html)
 }
 function rememberError(record){
@@ -186,6 +234,43 @@ function clearReviewedError(id){
 function run(key,yearNumber,index){
  const records=sh(subjectRecords(key,yearNumber,index<0?null:index)).slice(0,index<0?10:5);
  start(records,{kind:"course",m:key,y:yearNumber,i:index},"Verifica",result=>fin(key,yearNumber,index,result))
+}
+function runLevel(key,yearNumber,level){
+ if(!levelUnlocked(key,yearNumber,level)){return}
+ const subject=getSubjectInfo(key);
+ if(!subject){home();return}
+ let records;
+ if(level==="bronze"){
+ records=sh(subjectRecords(key,yearNumber).filter(record=>record.questionIndex<=1)).slice(0,4)
+ }else if(level==="silver"){
+ records=sh(subjectRecords(key,yearNumber).filter(record=>record.questionIndex>=2&&record.questionIndex<=3)).slice(0,4)
+ }else if(level==="gold"){
+  records=sh(subjectRecords(key,yearNumber))
+ }else if(level==="platinum"){
+  records=sh(subject.years.flatMap(year=>subjectRecords(key,year))).slice(0,10)
+ }else{return}
+ if(records.length<(level==="gold"||level==="platinum"?10:4)){
+  alert("Questo livello non è disponibile: non ci sono abbastanza domande nel percorso.");
+  return
+ }
+ const tier=LEVELS.find(item=>item.id===level);
+ start(records,{kind:"level",m:key,y:yearNumber,level},`${tier.name} · ${tier.medal}`,result=>finishLevel(key,yearNumber,level,result))
+}
+function finishLevel(key,yearNumber,level,result){
+ const score=Math.round(100*result.ok/result.n);
+ const keyForLevel=levelStateKey(key,yearNumber,level);
+ P.levelBest[keyForLevel]=Math.max(P.levelBest[keyForLevel]||0,score);
+ const passed=score>=60;
+ if(passed&&level!=="platinum")P.levelPass[keyForLevel]=1;
+ save();
+ if(level==="gold"){
+  fin(key,yearNumber,-1,result);
+  return
+ }
+ const levelInfo=LEVELS.find(item=>item.id===level);
+ const next=level==="bronze"?"silver":level==="silver"?"gold":null;
+ const reward=passed&&next?`Hai sbloccato il livello ${next==="silver"?"Intermedio · Argento":"Avanzato · Oro"}.`:passed&&level==="platinum"?"Sfida extra completata: i progressi dell’anno non cambiano.":"Serve almeno il 60% per completare il livello; puoi riprovare.";
+ $(`<div class="card ${levelInfo.tierClass}"><span class="tier-chip">${levelInfo.icon} ${levelInfo.medal}</span><h2>${result.ok}/${result.n} (${score}%)</h2><p>${reward}</p><p class="m">${level==="platinum"?"Questo bonus facoltativo non modifica la progressione scolastica.":`Miglior risultato salvato: ${P.levelBest[keyForLevel]}%.`}</p><button onclick="year('${key}',${yearNumber})">Torna ai livelli</button><button class="s" onclick="runLevel('${key}',${yearNumber},'${level}')">Riprova</button></div>`)
 }
 function dateSeed(value){
  let seed=2166136261;
@@ -256,7 +341,7 @@ function fin(key,yearNumber,index,result){
 }
 function showSources(){
  let html='<button class="s" onclick="home()">‹ Indietro</button><h2>Info e fonti</h2>';
- html+='<div class="card"><h3>Come leggere i percorsi</h3><p>Scienze Quest propone quiz didattici originali, scritti per esercitarsi: non sono domande ministeriali e l’app non è un servizio ufficiale del MIM.</p><p>Il piano MIM indica le materie dell’opzione e gli obiettivi specifici di apprendimento. Le Indicazioni nazionali definiscono traguardi ampi; la suddivisione dei temi per anno e la selezione delle domande in questa app sono una proposta editoriale, non un programma annuale vincolante. Il curricolo effettivo può variare in base alla progettazione della scuola.</p><p>Scienze naturali comprende Biologia, Chimica e Scienze della Terra. Il piano MIM unisce Storia e Geografia nel biennio; qui la materia integrata si chiama Geostoria. Nel triennio prosegue Storia e si aggiunge Filosofia. Per Religione cattolica o Attività alternativa si sceglie un solo insegnamento; entrambi sono facoltativi.</p><p>Le risposte e le spiegazioni sono contenuti redazionali: per studio e valutazioni, confrontale con i materiali del corso e con l’insegnante.</p></div>';
+ html+='<div class="card"><h3>Come leggere i percorsi</h3><p>ScuolaSprint propone quiz didattici originali, scritti per esercitarsi: non sono domande ministeriali e l’app non è un servizio ufficiale del MIM.</p><p>Il piano MIM indica le materie dell’opzione e gli obiettivi specifici di apprendimento. Le Indicazioni nazionali definiscono traguardi ampi; la suddivisione dei temi per anno e la selezione delle domande in questa app sono una proposta editoriale, non un programma annuale vincolante. Il curricolo effettivo può variare in base alla progettazione della scuola.</p><p>Scienze naturali comprende Biologia, Chimica e Scienze della Terra. Il piano MIM unisce Storia e Geografia nel biennio; qui la materia integrata si chiama Geostoria. Nel triennio prosegue Storia e si aggiunge Filosofia. Per Religione cattolica o Attività alternativa si sceglie un solo insegnamento; entrambi sono facoltativi.</p><p>Le risposte e le spiegazioni sono contenuti redazionali: per studio e valutazioni, confrontale con i materiali del corso e con l’insegnante.</p></div>';
  html+='<div class="card"><h3>Riferimenti istituzionali</h3><ul class="source-list">';
  html+='<li><a href="https://unica.istruzione.gov.it/portale/it/orientamento/guida-alla-scelta/dal-sistema-integrato-0-6-anni-al-secondo-ciclo-di-istruzione/scuola-secondaria-di-secondo-grado/liceo/scientifico-opzione-scienze-applicate" target="_blank" rel="noopener">MIM – profilo e piano degli studi del Liceo scientifico, opzione Scienze applicate</a>. La pagina riporta le materie e l’orario quinquennale, e rimanda al DPR 89/2010 e al DM 211/2010, Allegato F.</li>';
  html+='<li><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2010-03-15;89!vig=" target="_blank" rel="noopener">Normattiva – DPR 15 marzo 2010, n. 89, testo vigente</a>. Consultato il 22 dicembre 2026; il portale indica aggiornamento dell’atto al 19 febbraio 2025.</li>';
@@ -329,20 +414,20 @@ async function chooseWallpaper(input){
  const file=input.files&&input.files[0];input.value="";
  if(!file)return;
  try{await validateWallpaper(file);await wallpaperTransaction("put",file);applyWallpaper(file);appearanceStatus("Sfondo salvato solo su questo dispositivo.",false);home();appearanceStatus("Sfondo salvato solo su questo dispositivo.",false)}
- catch(error){console.error("Scienze Quest: caricamento locale dello sfondo non riuscito.",error);appearanceStatus(`Immagine non salvata: ${error.message}`,true)}
+ catch(error){console.error("ScuolaSprint: caricamento locale dello sfondo non riuscito.",error);appearanceStatus(`Immagine non salvata: ${error.message}`,true)}
 }
 async function removeWallpaper(){
  try{await wallpaperTransaction("delete");if(wallpaperObjectUrl)URL.revokeObjectURL(wallpaperObjectUrl);wallpaperObjectUrl=null;wallpaperAvailable=false;document.documentElement.style.removeProperty("--custom-wallpaper");document.documentElement.style.removeProperty("--wallpaper-overlay");document.body.classList.remove("has-wallpaper");appearanceStatus("Immagine rimossa; tema ripristinato.",false);home();appearanceStatus("Immagine rimossa; tema ripristinato.",false)}
- catch(error){console.error("Scienze Quest: rimozione dello sfondo non riuscita.",error);appearanceStatus(`Non è stato possibile rimuovere l’immagine: ${error.message}`,true)}
+ catch(error){console.error("ScuolaSprint: rimozione dello sfondo non riuscita.",error);appearanceStatus(`Non è stato possibile rimuovere l’immagine: ${error.message}`,true)}
 }
 async function initializeAppearance(){
  document.documentElement.dataset.theme=P.theme;
  try{const saved=await wallpaperTransaction("get");if(saved){applyWallpaper(saved);wallpaperAvailable=true;home();appearanceStatus("Immagine personale attiva e salvata su questo dispositivo.",false)}}
- catch(error){console.error("Scienze Quest: caricamento dello sfondo locale non riuscito.",error);appearanceStatus(`Impostazione immagine non disponibile: ${error.message}`,true)}
+ catch(error){console.error("ScuolaSprint: caricamento dello sfondo locale non riuscito.",error);appearanceStatus(`Impostazione immagine non disponibile: ${error.message}`,true)}
 }
 function reset(){
  if(confirm("Cancellare tutti i progressi, le sfide e gli errori salvati? Lo sfondo personale e il tema resteranno invariati.")){
-  P={tut:0,pass:{},best:{},errors:[],daily:{},theme:P.theme};save();tut()
+  P={tut:0,pass:{},best:{},errors:[],daily:{},levelPass:{},levelBest:{},theme:P.theme};save();tut()
  }
 }
 home();
